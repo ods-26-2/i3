@@ -45,12 +45,30 @@ nova.
 - Se o broker falhar, rode de novo com o mesmo `--valido-desde`: o registro reconhece o mesmo
   conteúdo e só anuncia de novo. Conteúdo diferente com a mesma versão é recusado.
 - **Kafka local:** `docker compose up -d` no repo do [A4](https://github.com/ods-26-2/a4).
+  **Kafka da nuvem:** `34.66.235.91:9093`, o broker da homologação.
   **Kafka da Jetson:** `172.18.4.56:9092`, só dentro da rede do DCOMP.
+
+### Na Jetson (homologação)
+
+O I3 roda uma vez por calibração e termina. Não usa GPU, e a imagem é construída na própria
+Jetson: `python:3.14-slim` e todas as dependências têm versão aarch64. O registro é uma pasta do
+host montada no container; `dados/` entra por volume porque a imagem não a copia.
+
+```bash
+git clone https://github.com/ods-26-2/i3.git && cd i3
+docker build -t inv-i3 .
+docker run --rm -i --network host -v "$PWD/dados:/app/dados:ro" -v /caminho/do/registro:/registro \
+    inv-i3 --kafka 34.66.235.91:9093 --registro /registro <argumentos da calibração> < /dev/null
+```
 
 ## 4. Quadra de vôlei (A4)
 
+O `source_id` é o nome com que a câmera chega do I1. Na homologação, o orquestrador do I1
+publica com o nome da equipe, `INV1`. A `cal-INV1-1` já está publicada; para calibrar de novo,
+use `--versao` nova (`cal-INV1-2`).
+
 ```bash
-.venv/bin/python main.py --source-id cam0 --versao cal-cam0-3 --espaco quadra-volei-fivb \
+.venv/bin/python main.py --source-id INV1 --versao cal-INV1-1 --espaco quadra-volei-fivb \
     --origem "canto proximo esquerdo" --eixos "x ao longo dos 18 m, y afastando da camera" \
     --linhas dados/quadra_mediana.png --padrao padroes/quadra-volei-fivb.json --perto "lateral y=0" < /dev/null
 .venv/bin/python I3/ferramentas/conferir_quadra.py        # desenha a quadra reprojetada em dados/
