@@ -94,8 +94,10 @@ def pelas_linhas(pontos, a):
         falhar(f"sao necessarios 4 pontos de ajuste, o csv tem {len(pontos['ajuste'])}")
     try:
         with open(a.padrao, encoding="utf-8") as arquivo:
-            linhas = padrao(json.load(arquivo))
-        H, rms, cruzamentos, medidos = calibrar_por_linhas(img, linhas, iniciais or None, a.perto)
+            dados = json.load(arquivo)
+        linhas = padrao(dados)
+        H, rms, cruzamentos, medidos = calibrar_por_linhas(img, linhas, iniciais or None, a.perto,
+                                                           dados.get("faixa", "clara"))
     except (OSError, ValueError, KeyError) as erro:
         falhar(f"padrao {a.padrao}: {erro}")
     altura, largura = img.shape[:2]

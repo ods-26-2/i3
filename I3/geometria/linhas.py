@@ -11,8 +11,8 @@ a imagem e o chao sem gente (mediana de varios quadros). sem clique:
 4. ao longo de cada linha, a cada PASSO_M, um perfil perpendicular acha o centro da faixa no
    subpixel (centroide do brilho), e levenberg-marquardt poe cada ponto sobre a sua reta.
 
-com pontos medidos no olho (csv), eles substituem os passos 1 a 3 como chute. a faixa e branca:
-o que tem os 3 canais altos.
+com pontos medidos no olho (csv), eles substituem os passos 1 a 3 como chute. a faixa e clara
+(tinta branca: os 3 canais altos) ou escura (fita sobre areia: os 3 baixos), conforme o padrao.
 """
 import itertools
 
@@ -325,7 +325,7 @@ def cruzamentos(H_px_m, linhas, medidas):
     return saida
 
 
-def calibrar_por_linhas(img, linhas, iniciais=None, perto=None):
+def calibrar_por_linhas(img, linhas, iniciais=None, perto=None, faixa="clara"):
     """o procedimento inteiro: (H pixel -> m, erro fora do ajuste em cm, cruzamentos medidos
     como Correspondencia, pontos medidos por linha). iniciais (pontos do csv) so dizem onde
     procurar; sem eles, o I3 acha o padrao sozinho
@@ -335,7 +335,10 @@ def calibrar_por_linhas(img, linhas, iniciais=None, perto=None):
     """
     if perto is not None and perto not in linhas:
         raise ValueError(f"--perto {perto!r} nao e linha do padrao; as linhas sao: {', '.join(linhas)}")
-    branco = img.min(axis=2).astype(np.float32)       # branco tem os 3 canais altos
+    if faixa not in ("clara", "escura"):
+        raise ValueError(f"faixa {faixa!r}: use clara ou escura")
+    # o resto mede brilho de faixa: a escura vira clara invertendo o canal mais alto
+    branco = (img.min(axis=2) if faixa == "clara" else 255 - img.max(axis=2)).astype(np.float32)
     H0 = calibrar(iniciais) if iniciais else procurar(branco, linhas, perto)
     medidas = {nome: amostras(branco, np.linalg.inv(H0), seg) for nome, seg in linhas.items()}
     medidas = {k: v for k, v in medidas.items() if len(v) >= 6}

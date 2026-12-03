@@ -82,8 +82,10 @@ de piso (`I3/geometria/linhas.py`, opções `--linhas`, `--padrao` e `--perto`).
 
 - **O padrão é da instalação.** Um json com as linhas em metros, no referencial que vai no
   CALIBRATION (destro, z para cima): `{"nome": ..., "linhas": [{"nome", "de": [x, y], "ate": [x, y]}]}`,
-  com pelo menos 2 linhas em cada uma de duas direções. A quadra FIVB é
-  `padroes/quadra-volei-fivb.json`; as vagas de um pátio são outro arquivo, da aplicação.
+  com pelo menos 2 linhas em cada uma de duas direções, e `"faixa": "escura"` quando a linha é
+  mais escura que o chão (fita sobre areia; o padrão é `"clara"`, tinta branca). A quadra FIVB é
+  `padroes/quadra-volei-fivb.json`, a de praia `padroes/quadra-volei-praia.json` (16 × 8 m, fita
+  escura); as vagas de um pátio são outro arquivo, da aplicação.
 - **O I3 acha o padrão na imagem.** Os trechos contínuos de faixa clara viram retas; cada 2 retas
   casadas com 2 linhas de uma direção e 2 da outra dão uma homografia, que vale pelo quanto do
   padrão projetado cai sobre faixa. A câmera está acima do chão, então o padrão nunca aparece

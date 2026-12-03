@@ -1,0 +1,12 @@
+{
+  "nome": "quadra de volei de praia FIVB, 16 x 8 m",
+  "referencial": "origem no canto externo da quadra; x ao longo dos 16 m, y ao longo dos 8 m; destro, z para cima",
+  "nota": "eixo de cada faixa de 5 cm (a regra aceita 5 a 8 cm: na de 8, o eixo anda 1,5 cm). as de fronteira sao parte da quadra (borda externa em 0 e em 16 x 8). na areia nao ha central nem ataque. fita escura sobre areia clara",
+  "faixa": "escura",
+  "linhas": [
+    {"nome": "lateral y=0", "de": [0, 0.025], "ate": [16, 0.025]},
+    {"nome": "lateral y=8", "de": [0, 7.975], "ate": [16, 7.975]},
+    {"nome": "fundo x=0", "de": [0.025, 0], "ate": [0.025, 8]},
+    {"nome": "fundo x=16", "de": [15.975, 0], "ate": [15.975, 8]}
+  ]
+}

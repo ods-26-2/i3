@@ -37,6 +37,13 @@ class SemClique(unittest.TestCase):
         H, _, _, _ = calibrar_por_linhas(img, VAGAS, perto="meio-fio")
         self.assertLess(erro_cm(H, G, VAGAS), 2.0)
 
+    def test_fita_escura_sobre_piso_claro(self):
+        """quadra de areia: o mesmo desenho em fita escura sobre chao claro"""
+        img, G = ver(FIVB, QUADRA)
+        H, rms, _, _ = calibrar_por_linhas(255 - img, FIVB, perto="lateral y=0", faixa="escura")
+        self.assertLess(erro_cm(H, G, FIVB), 2.0)
+        self.assertLess(rms, 2.0)
+
     def test_padrao_simetrico_sem_perto_e_ambiguo(self):
         img, _ = ver(FIVB, QUADRA)
         with self.assertRaisesRegex(ValueError, "--perto"):
